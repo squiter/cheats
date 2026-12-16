@@ -1,0 +1,28 @@
+% gh, github, pr, ci
+
+# pr :: Watch checks on a PR until completion
+gh pr checks <pr_number> --watch --interval 15
+
+# pr :: List open PRs in current repo
+gh pr list --state open --limit 20
+
+# pr :: Create a draft PR assigned to @squiter
+gh pr create --draft --assignee squiter --fill
+
+# pr :: Create a ready PR assigned to @squiter
+gh pr create --assignee squiter --fill
+
+# pr :: View PR review state, labels, assignees, and merge status
+gh pr view <pr_number> --json number,title,state,isDraft,mergeStateStatus,reviewDecision,assignees,labels,url
+
+# ci :: Watch a GitHub Actions workflow run until completion
+gh run watch <run_id> --exit-status --interval 15
+
+# ci :: Show failed job logs for a workflow run
+gh run view <run_id> --log-failed
+
+# ci :: List latest releases in current repo
+gh release list --limit 10
+
+$ pr_number: gh pr list --state open --limit 30 --json number,title,headRefName --jq '.[] | "\(.number)\t\(.headRefName)\t\(.title)"' --- --column 1
+$ run_id: gh run list --limit 20 --json databaseId,workflowName,status,conclusion,displayTitle --jq '.[] | "\(.databaseId)\t\(.status)/\(.conclusion // "-")\t\(.workflowName)\t\(.displayTitle)"' --- --column 1
